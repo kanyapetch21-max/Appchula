@@ -128,10 +128,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const matched = INITIAL_USERS.find(u => u.role === role);
     if (matched) {
       setCurrentUser(matched);
-      // If consumer, redirect to passport/public view directly if on a management page
-      if (role === 'consumer') {
-        setActivePage('passport');
-      }
+      // Switch to a page that matches the selected role so the view changes immediately.
+      setActivePage(role === 'consumer' ? 'passport' : 'dashboard');
     }
   };
 

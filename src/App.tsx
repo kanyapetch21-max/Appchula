@@ -17,7 +17,7 @@ import { AlertsNotifications } from './pages/AlertsNotifications';
 import { UserManagement } from './pages/UserManagement';
 
 const MainLayout: React.FC = () => {
-  const { activePage, currentUser, setSelectedBatchId, setActivePage, batches } = useApp();
+  const { activePage, currentUser, selectedBatchId, setSelectedBatchId, setActivePage, batches } = useApp();
 
   // Handle URL query parameters if scanned via QR
   useEffect(() => {
@@ -79,7 +79,7 @@ const MainLayout: React.FC = () => {
         <Sidebar />
 
         {/* Dynamic Page Content */}
-        <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 overflow-y-auto max-h-[calc(100vh-4rem-3.5rem)]">
+        <main key={`${activePage}-${currentUser.role}-${selectedBatchId}`} className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 overflow-y-auto max-h-[calc(100vh-4rem-3.5rem)]">
           {renderActivePage()}
         </main>
       </div>
