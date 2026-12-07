@@ -15,7 +15,7 @@ import {
   HelpCircle
 } from 'lucide-react';
 
-export const Sidebar: React.FC = () => {
+export const Sidebar: React.FC<{ mobileOpen?: boolean; onNavigate?: () => void }> = ({ mobileOpen = false, onNavigate }) => {
   const { activePage, setActivePage, currentUser, notifications } = useApp();
 
   const unreadAlerts = notifications.filter(n => !n.read).length;
@@ -108,7 +108,7 @@ export const Sidebar: React.FC = () => {
   const visibleItems = navItems.filter(item => item.roles.includes(currentUser.role));
 
   return (
-    <aside className="w-64 bg-white border-r border-slate-200 flex flex-col h-[calc(100vh-4rem)] sticky top-16 select-none">
+    <aside className={`fixed inset-y-0 left-0 z-50 w-72 bg-white border-r border-slate-200 flex flex-col h-screen transition-transform md:sticky md:top-16 md:z-auto md:h-[calc(100vh-4rem)] md:w-64 md:translate-x-0 select-none ${mobileOpen ? 'translate-x-0' : '-translate-x-full'}`}>
       
       {/* Role Indicator Banner */}
       <div className="p-3.5 mx-3 mt-3 rounded-xl bg-slate-50 border border-slate-200/80">
@@ -135,7 +135,7 @@ export const Sidebar: React.FC = () => {
           return (
             <button
               key={item.id}
-              onClick={() => setActivePage(item.id)}
+              onClick={() => { setActivePage(item.id); onNavigate?.(); }}
               className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left transition-all group ${
                 isActive
                   ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20 font-semibold'

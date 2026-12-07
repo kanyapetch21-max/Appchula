@@ -1,4 +1,5 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import { Menu, X } from 'lucide-react';
 import { AppProvider, useApp } from './context/AppContext';
 import { Navbar } from './components/Navbar';
 import { Sidebar } from './components/Sidebar';
@@ -18,6 +19,7 @@ import { UserManagement } from './pages/UserManagement';
 
 const MainLayout: React.FC = () => {
   const { activePage, currentUser, selectedBatchId, setSelectedBatchId, setActivePage, batches } = useApp();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Handle URL query parameters if scanned via QR
   useEffect(() => {
@@ -74,9 +76,12 @@ const MainLayout: React.FC = () => {
 
       {/* Main Body */}
       <div className="flex-1 flex max-w-7xl w-full mx-auto">
-        
+        {mobileMenuOpen && <button aria-label="ปิดเมนู" onClick={() => setMobileMenuOpen(false)} className="fixed inset-0 z-40 bg-slate-950/40 md:hidden" />}
+        <button onClick={() => setMobileMenuOpen(open => !open)} aria-label={mobileMenuOpen ? 'ปิดเมนู' : 'เปิดเมนู'} className="fixed bottom-4 left-4 z-[60] flex h-12 w-12 items-center justify-center rounded-full bg-emerald-700 text-white shadow-lg md:hidden">
+          {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
         {/* Sidebar navigation */}
-        <Sidebar />
+        <Sidebar mobileOpen={mobileMenuOpen} onNavigate={() => setMobileMenuOpen(false)} />
 
         {/* Dynamic Page Content */}
         <main key={`${activePage}-${currentUser.role}-${selectedBatchId}`} className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 overflow-y-auto max-h-[calc(100vh-4rem-3.5rem)]">
